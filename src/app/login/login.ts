@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -8,8 +9,20 @@ import { Component } from '@angular/core';
 })
 export class Login {
 
-  login(): void {
-    console.log('click on login !');
-  }
+  constructor(private http: HttpClient) {}
 
+  login(): void {
+    const username =
+      (document.getElementById('username') as HTMLInputElement).value;
+
+    const password =
+      (document.getElementById('password') as HTMLInputElement).value;
+
+    this.http.get('http://localhost:3000/', {
+      responseType: 'text'
+    }).subscribe({
+      next: (response) => console.log(response),
+      error: (error) => console.error(error)
+    });
+  }
 }
