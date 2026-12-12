@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { ApiHelperService } from '../services/api-helper.service';
 
 @Component({
   selector: 'app-login',
@@ -9,20 +9,27 @@ import { HttpClient } from '@angular/common/http';
 })
 export class Login {
 
-  constructor(private http: HttpClient) {}
+  constructor(private api: ApiHelperService) {}
 
   login(): void {
+
     const username =
       (document.getElementById('username') as HTMLInputElement).value;
 
     const password =
       (document.getElementById('password') as HTMLInputElement).value;
 
-    this.http.get('http://localhost:3000/', {
-      responseType: 'text'
+    this.api.post<{ access_token: string }>('/auth/login', {
+      username,
+      password
     }).subscribe({
-      next: (response) => console.log(response),
-      error: (error) => console.error(error)
+      next: (response) => {
+        console.log('Authentification réussie');
+        console.log('JWT reçu:', !!response.access_token);
+      },
+      error: (error) => {
+        console.error('Erreur de connexion:', error.status);
+      }
     });
   }
 }
