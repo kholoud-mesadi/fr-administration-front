@@ -8,6 +8,16 @@
     </button>
   </div>
 
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Rechercher un utilisateur</mat-label>
+
+    <input matInput
+           #searchInput
+           [value]="searchText()"
+           (input)="searchText.set(searchInput.value)"
+           placeholder="Nom, prénom ou identifiant">
+  </mat-form-field>
+
   @if (errorMessage()) {
     <p class="error">{{ errorMessage() }}</p>
   }
@@ -81,7 +91,7 @@
 
   <div class="table-container">
 
-    <table mat-table [dataSource]="dataSource()">
+    <table mat-table [dataSource]="filteredUsers()">
 
       <ng-container matColumnDef="id">
         <th mat-header-cell *matHeaderCellDef>Id</th>
@@ -155,5 +165,9 @@
     </table>
 
   </div>
+
+  @if (searchText().trim() && filteredUsers().length === 0) {
+    <p>Aucun utilisateur trouvé.</p>
+  }
 
 </section>

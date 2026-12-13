@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -33,6 +33,21 @@ export class UsersList implements OnInit {
   ];
 
   dataSource = signal<User[]>([]);
+
+  searchText = signal('');
+
+  filteredUsers = computed(() => {
+    const search = this.searchText().trim().toLowerCase();
+
+    return this.dataSource().filter(user =>
+      user.lastName.toLowerCase().includes(search) ||
+      user.firstName.toLowerCase().includes(search) ||
+      `${user.firstName} ${user.lastName}`
+        .toLowerCase().includes(search) ||
+      user.id.toString().includes(search)
+    );
+  });
+
   errorMessage = signal('');
   successMessage = signal('');
 

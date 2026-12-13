@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { MatTableModule } from '@angular/material/table';
@@ -7,7 +7,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 
-import {ReactiveFormsModule, FormGroup, FormControl, Validators} from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormGroup,
+  FormControl,
+  Validators
+} from '@angular/forms';
 
 import { Association } from '../association';
 import { User } from '../user';
@@ -33,6 +38,17 @@ export class AssociationsList implements OnInit {
 
   dataSource = signal<Association[]>([]);
   users = signal<User[]>([]);
+
+  searchText = signal('');
+
+  filteredAssociations = computed(() => {
+    const search = this.searchText().trim().toLowerCase();
+
+    return this.dataSource().filter(association =>
+      association.name.toLowerCase().includes(search) ||
+      association.id.toString().includes(search)
+    );
+  });
 
   errorMessage = signal('');
   successMessage = signal('');
