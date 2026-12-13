@@ -1,0 +1,121 @@
+<section class="detail-container">
+
+  <button mat-stroked-button routerLink="/associations">
+    Retour aux associations
+  </button>
+
+  <h2>Fiche association</h2>
+
+  @if (loading()) {
+    <p>Chargement des informations...</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (association(); as currentAssociation) {
+
+    <mat-card class="detail-card">
+
+      <mat-card-header>
+        <mat-card-title>
+          Informations de l'association
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+
+        <p>
+          <strong>ID :</strong>
+          {{ currentAssociation.id }}
+        </p>
+
+        <p>
+          <strong>Nom :</strong>
+          {{ currentAssociation.name }}
+        </p>
+
+      </mat-card-content>
+
+    </mat-card>
+
+    <mat-card class="detail-card">
+
+      <mat-card-header>
+        <mat-card-title>Membres</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+
+        @for (member of currentAssociation.members; track member.id) {
+
+          <div class="detail-item">
+
+            <strong>
+              {{ member.firstname }} {{ member.name }}
+            </strong>
+
+            <p>Identifiant : {{ member.id }}</p>
+
+            <p>Âge : {{ member.age }} ans</p>
+
+            <p>Rôle : {{ member.role || 'Membre' }}</p>
+
+          </div>
+
+        } @empty {
+
+          <p>Cette association ne possède aucun membre.</p>
+
+        }
+
+      </mat-card-content>
+
+    </mat-card>
+
+    <mat-card class="detail-card">
+
+      <mat-card-header>
+        <mat-card-title>Procès-verbaux</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+
+        @for (minute of minutes(); track minute.id) {
+
+          <div class="detail-item">
+
+            <strong>{{ minute.date }}</strong>
+
+            <p>{{ minute.content }}</p>
+
+            <p><strong>Votants :</strong></p>
+
+            @for (voter of minute.voters; track voter.id) {
+
+              <p>
+                {{ voter.firstName }} {{ voter.lastName }}
+              </p>
+
+            } @empty {
+
+              <p>Aucun votant.</p>
+
+            }
+
+          </div>
+
+        } @empty {
+
+          <p>Aucun procès-verbal pour cette association.</p>
+
+        }
+
+      </mat-card-content>
+
+    </mat-card>
+
+  }
+
+</section>

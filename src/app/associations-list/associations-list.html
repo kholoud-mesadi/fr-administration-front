@@ -167,6 +167,11 @@
 
           } @else {
 
+            <a mat-stroked-button
+               [routerLink]="['/associations', association.id]">
+              Consulter
+            </a>
+
             <button
               mat-button
               (click)="editAssociation(association)">

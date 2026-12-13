@@ -1,0 +1,37 @@
+.detail-container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+}
+
+h2 {
+  margin: 24px 0;
+  color: #174780;
+}
+
+.detail-card {
+  margin-bottom: 24px;
+  padding: 16px;
+  background-color: white;
+  border: 1px solid #dddddd;
+}
+
+mat-card-content {
+  padding-top: 20px;
+}
+
+.detail-item {
+  padding: 16px;
+  margin-bottom: 12px;
+  background-color: #f1f5f9;
+  border-radius: 6px;
+  border-left: 4px solid #174780;
+}
+
+.detail-item p {
+  margin: 8px 0;
+}
+
+.error {
+  color: #b91c1c;
+}
