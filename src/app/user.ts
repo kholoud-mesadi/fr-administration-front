@@ -1,9 +1,6 @@
-export class User {
-  constructor(
-    public id: number,
-    public password: string,
-    public lastname: string,
-    public firstname: string,
-    public age: number
-  ) {}
+export interface User {
+  id: number;
+  lastName: string;
+  firstName: string;
+  age: number;
 }
