@@ -1,10 +1,28 @@
 import { Routes } from '@angular/router';
+
 import { UsersList } from './users-list/users-list';
-import { Login } from './login/login';
 import { AssociationsList } from './associations-list/associations-list';
+import { Login } from './login/login';
+
+import { authGuard } from './services/auth-guard';
 
 export const routes: Routes = [
-  { path: 'users', component: UsersList },
-  { path: 'associations', component: AssociationsList },
-  { path: '', component: Login }
+  {
+    path: 'users',
+    component: UsersList,
+    canActivate: [authGuard]
+  },
+  {
+    path: 'associations',
+    component: AssociationsList,
+    canActivate: [authGuard]
+  },
+  {
+    path: '',
+    component: Login
+  },
+  {
+    path: '**',
+    redirectTo: ''
+  }
 ];

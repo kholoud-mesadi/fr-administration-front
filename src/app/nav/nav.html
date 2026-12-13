@@ -1,0 +1,23 @@
+<mat-toolbar class="navbar">
+
+  <span class="brand">FrAdministration</span>
+
+  <span class="spacer"></span>
+
+  <a mat-button
+     routerLink="/users"
+     routerLinkActive="active">
+    Utilisateurs
+  </a>
+
+  <a mat-button
+     routerLink="/associations"
+     routerLinkActive="active">
+    Associations
+  </a>
+
+  <button mat-button (click)="logout()">
+    Déconnexion
+  </button>
+
+</mat-toolbar>
