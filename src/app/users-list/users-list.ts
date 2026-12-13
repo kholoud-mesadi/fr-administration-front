@@ -9,7 +9,7 @@ import {
   FormControl,
   Validators
 } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { User } from '../user';
 import { ApiHelperService } from '../services/api-helper.service';
 import { TokenStorageService } from '../services/token-storage.service';
@@ -21,7 +21,8 @@ import { TokenStorageService } from '../services/token-storage.service';
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    RouterLink
   ],
   templateUrl: './users-list.html',
   styleUrl: './users-list.css'

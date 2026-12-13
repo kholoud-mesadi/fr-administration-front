@@ -7,10 +7,7 @@ import { Nav } from './nav/nav';
 
 @Component({
   selector: 'app-root',
-  imports: [
-    RouterOutlet,
-    Nav
-  ],
+  imports: [RouterOutlet, Nav],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -23,13 +20,20 @@ export class App {
       filter(event => event instanceof NavigationEnd),
       map(event => event.urlAfterRedirects)
     ),
-    { initialValue: this.router.url }
+    {
+      initialValue: this.router.url
+    }
   );
 
   showNavigation = computed(() => {
+
     const path = this.currentUrl().split('?')[0];
 
-    return path === '/users' ||
-           path === '/associations';
+    return path === '/users'
+      || path.startsWith('/users/')
+      || path === '/associations'
+      || path.startsWith('/associations/');
+
   });
+
 }

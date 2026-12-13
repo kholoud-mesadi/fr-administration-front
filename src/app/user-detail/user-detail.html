@@ -1,0 +1,75 @@
+<section class="detail-container">
+
+  <button mat-stroked-button routerLink="/users">
+    Retour aux utilisateurs
+  </button>
+
+  <h2>Fiche utilisateur</h2>
+
+  @if (loading()) {
+    <p>Chargement des informations...</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (user(); as currentUser) {
+
+    <mat-card class="detail-card">
+
+      <mat-card-header>
+        <mat-card-title>
+          Informations personnelles
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+
+        <p><strong>ID :</strong> {{ currentUser.id }}</p>
+
+        <p><strong>Nom :</strong> {{ currentUser.lastName }}</p>
+
+        <p><strong>Prénom :</strong> {{ currentUser.firstName }}</p>
+
+        <p><strong>Âge :</strong> {{ currentUser.age }} ans</p>
+
+      </mat-card-content>
+
+    </mat-card>
+
+    <mat-card class="detail-card">
+
+      <mat-card-header>
+        <mat-card-title>
+          Associations
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+
+        @for (association of associations(); track association.id) {
+
+          <div class="association-item">
+
+            <strong>{{ association.name }}</strong>
+
+            <p>Identifiant : {{ association.id }}</p>
+
+            <p>Rôle : {{ getRole(association) }}</p>
+
+          </div>
+
+        } @empty {
+
+          <p>Cet utilisateur ne fait partie d'aucune association.</p>
+
+        }
+
+      </mat-card-content>
+
+    </mat-card>
+
+  }
+
+</section>

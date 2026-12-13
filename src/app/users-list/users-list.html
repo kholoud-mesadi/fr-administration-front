@@ -18,6 +18,11 @@
            placeholder="Nom, prénom ou identifiant">
   </mat-form-field>
 
+  <p style="color: #64748b;">
+    {{ filteredUsers().length }} utilisateur(s) affiché(s)
+    sur {{ dataSource().length }}
+  </p>
+
   @if (errorMessage()) {
     <p class="error">{{ errorMessage() }}</p>
   }
@@ -140,6 +145,11 @@
             </button>
 
           } @else {
+
+            <a mat-stroked-button
+               [routerLink]="['/users', user.id]">
+              Consulter
+            </a>
 
             <button mat-button (click)="editUser(user)">
               Modifier
