@@ -1,4 +1,59 @@
+.users-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.form-container {
+  background: white;
+  padding: 24px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.form-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.form-fields mat-form-field {
+  flex: 1 1 200px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.table-container {
+  overflow-x: auto;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+}
+
 table {
-    margin: 10%;
-    width: 75%;
+  width: 100%;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.success {
+  color: #15803d;
+}
+
+.delete-button {
+  color: #b91c1c !important;
 }

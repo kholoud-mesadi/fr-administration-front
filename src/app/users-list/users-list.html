@@ -1,41 +1,159 @@
-<h2>Liste des utilisateurs</h2>
+<section class="users-container">
 
-@if (errorMessage()) {
-  <p style="color: red">{{ errorMessage() }}</p>
-}
+  <div class="page-header">
+    <h2>Liste des utilisateurs</h2>
 
-<table mat-table [dataSource]="dataSource()" class="mat-elevation-z8">
+    <button mat-flat-button (click)="addUser()">
+      Ajouter un utilisateur
+    </button>
+  </div>
 
-  <ng-container matColumnDef="id">
-    <th mat-header-cell *matHeaderCellDef>Id</th>
-    <td mat-cell *matCellDef="let user">
-      {{ user.id }}
-    </td>
-  </ng-container>
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
 
-  <ng-container matColumnDef="lastname">
-    <th mat-header-cell *matHeaderCellDef>Lastname</th>
-    <td mat-cell *matCellDef="let user">
-      {{ user.lastName }}
-    </td>
-  </ng-container>
+  @if (successMessage()) {
+    <p class="success">{{ successMessage() }}</p>
+  }
 
-  <ng-container matColumnDef="firstname">
-    <th mat-header-cell *matHeaderCellDef>Firstname</th>
-    <td mat-cell *matCellDef="let user">
-      {{ user.firstName }}
-    </td>
-  </ng-container>
+  @if (showForm()) {
 
-  <ng-container matColumnDef="age">
-    <th mat-header-cell *matHeaderCellDef>Age</th>
-    <td mat-cell *matCellDef="let user">
-      {{ user.age }}
-    </td>
-  </ng-container>
+    <div class="form-container">
 
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <h3>
+        {{ editingId() === null
+          ? 'Nouvel utilisateur'
+          : 'Modifier un utilisateur' }}
+      </h3>
 
-  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      <form [formGroup]="userForm" (ngSubmit)="saveUser()">
 
-</table>
+        <div class="form-fields">
+
+          <mat-form-field appearance="outline">
+            <mat-label>Nom</mat-label>
+            <input matInput formControlName="lastname">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Prénom</mat-label>
+            <input matInput formControlName="firstname">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Âge</mat-label>
+            <input matInput type="number" formControlName="age">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Mot de passe</mat-label>
+            <input matInput type="password"
+                   formControlName="password">
+          </mat-form-field>
+
+        </div>
+
+        @if (editingId() !== null) {
+          <p>Laisser le mot de passe vide pour le conserver.</p>
+        }
+
+        <div class="form-actions">
+
+          <button mat-flat-button
+                  type="submit"
+                  [disabled]="userForm.invalid">
+            Enregistrer
+          </button>
+
+          <button mat-stroked-button
+                  type="button"
+                  (click)="cancelForm()">
+            Annuler
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  }
+
+  <div class="table-container">
+
+    <table mat-table [dataSource]="dataSource()">
+
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>Id</th>
+        <td mat-cell *matCellDef="let user">
+          {{ user.id }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="lastname">
+        <th mat-header-cell *matHeaderCellDef>Nom</th>
+        <td mat-cell *matCellDef="let user">
+          {{ user.lastName }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="firstname">
+        <th mat-header-cell *matHeaderCellDef>Prénom</th>
+        <td mat-cell *matCellDef="let user">
+          {{ user.firstName }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="age">
+        <th mat-header-cell *matHeaderCellDef>Âge</th>
+        <td mat-cell *matCellDef="let user">
+          {{ user.age }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+
+        <td mat-cell *matCellDef="let user">
+
+          @if (deletingId() === user.id) {
+
+            <button mat-button class="delete-button"
+                    (click)="deleteUser(user.id)">
+              Confirmer
+            </button>
+
+            <button mat-button
+                    (click)="deletingId.set(null)">
+              Annuler
+            </button>
+
+          } @else {
+
+            <button mat-button (click)="editUser(user)">
+              Modifier
+            </button>
+
+            <button mat-button class="delete-button"
+                    (click)="deletingId.set(user.id)">
+              Supprimer
+            </button>
+
+          }
+
+        </td>
+
+      </ng-container>
+
+      <tr mat-header-row
+          *matHeaderRowDef="displayedColumns"></tr>
+
+      <tr mat-row
+          *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+
+  </div>
+
+</section>
