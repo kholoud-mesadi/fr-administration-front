@@ -1,0 +1,191 @@
+<section class="associations-container">
+
+  <div class="page-header">
+    <h2>Liste des associations</h2>
+
+    <button mat-flat-button (click)="addAssociation()">
+      Ajouter une association
+    </button>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (successMessage()) {
+    <p class="success">{{ successMessage() }}</p>
+  }
+
+  @if (showForm()) {
+
+    <div class="form-container">
+
+      <h3>
+        {{ editingId() === null
+          ? 'Nouvelle association'
+          : 'Modifier une association' }}
+      </h3>
+
+      <form
+        [formGroup]="associationForm"
+        (ngSubmit)="saveAssociation()">
+
+        <div class="form-fields">
+
+          <mat-form-field appearance="outline">
+            <mat-label>Nom de l'association</mat-label>
+
+            <input matInput formControlName="name">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Membres</mat-label>
+
+            <mat-select formControlName="idUsers" multiple>
+
+              @for (user of users(); track user.id) {
+
+                <mat-option [value]="user.id">
+                  {{ user.firstName }} {{ user.lastName }}
+                  (ID : {{ user.id }})
+                </mat-option>
+
+              }
+
+            </mat-select>
+
+          </mat-form-field>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            mat-flat-button
+            type="submit"
+            [disabled]="associationForm.invalid">
+            Enregistrer
+          </button>
+
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="cancelForm()">
+            Annuler
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  }
+
+  <div class="table-container">
+
+    <table mat-table [dataSource]="dataSource()">
+
+      <ng-container matColumnDef="id">
+
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+
+        <td mat-cell *matCellDef="let association">
+          {{ association.id }}
+        </td>
+
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+
+        <th mat-header-cell *matHeaderCellDef>Nom</th>
+
+        <td mat-cell *matCellDef="let association">
+          {{ association.name }}
+        </td>
+
+      </ng-container>
+
+      <ng-container matColumnDef="members">
+
+        <th mat-header-cell *matHeaderCellDef>Membres</th>
+
+        <td mat-cell *matCellDef="let association">
+
+          @for (member of association.members; track member.id) {
+
+            <div class="member">
+
+              {{ member.firstname }} {{ member.name }}
+
+              @if (member.role) {
+                <span class="role">
+                  ({{ member.role }})
+                </span>
+              }
+
+            </div>
+
+          } @empty {
+            <span>Aucun membre</span>
+          }
+
+        </td>
+
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+
+        <td mat-cell *matCellDef="let association">
+
+          @if (deletingId() === association.id) {
+
+            <button
+              mat-button
+              class="delete-button"
+              (click)="deleteAssociation(association.id)">
+              Confirmer
+            </button>
+
+            <button
+              mat-button
+              (click)="deletingId.set(null)">
+              Annuler
+            </button>
+
+          } @else {
+
+            <button
+              mat-button
+              (click)="editAssociation(association)">
+              Modifier
+            </button>
+
+            <button
+              mat-button
+              class="delete-button"
+              (click)="deletingId.set(association.id)">
+              Supprimer
+            </button>
+
+          }
+
+        </td>
+
+      </ng-container>
+
+      <tr mat-header-row
+          *matHeaderRowDef="displayedColumns">
+      </tr>
+
+      <tr mat-row
+          *matRowDef="let row; columns: displayedColumns;">
+      </tr>
+
+    </table>
+
+  </div>
+
+</section>
