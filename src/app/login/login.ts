@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { ApiHelperService } from '../services/api-helper.service';
+import { TokenStorageService } from '../services/token-storage.service';
 
 @Component({
   selector: 'app-login',
@@ -9,7 +11,13 @@ import { ApiHelperService } from '../services/api-helper.service';
 })
 export class Login {
 
-  constructor(private api: ApiHelperService) {}
+  errorMessage = signal('');
+
+  constructor(
+    private api: ApiHelperService,
+    private router: Router,
+    private tokenStorage: TokenStorageService
+  ) {}
 
   login(): void {
 
@@ -19,16 +27,20 @@ export class Login {
     const password =
       (document.getElementById('password') as HTMLInputElement).value;
 
+    this.errorMessage.set('');
+
     this.api.post<{ access_token: string }>('/auth/login', {
       username,
       password
     }).subscribe({
-      next: (response) => {
-        console.log('Authentification réussie');
-        console.log('JWT reçu:', !!response.access_token);
+      next: (response: { access_token: string }) => {
+        this.tokenStorage.save(response.access_token);
+        void this.router.navigate(['/users']);
       },
-      error: (error) => {
-        console.error('Erreur de connexion:', error.status);
+      error: () => {
+        this.errorMessage.set(
+          'Identifiant ou mot de passe incorrect, ou serveur indisponible.'
+        );
       }
     });
   }
